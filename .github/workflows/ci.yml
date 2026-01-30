@@ -41,7 +41,7 @@ jobs:
             echo "    assert response.status_code == 200" >> tests/test_main.py
             echo "    assert response.json() == {'message': 'Legal AI API is running'}" >> tests/test_main.py
           fi
-          pytest
+          python -m pytest
 
   build-and-test-frontend:
     name: Frontend Build & Test
