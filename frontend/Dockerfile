@@ -1,5 +1,5 @@
 # Frontend Dockerfile
-FROM node:24-slim AS build
+FROM node:24.15.0-trixie-slim AS build
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build
 
 # Production server
-FROM node:24-slim
+FROM node:24.15.0-trixie-slim
 WORKDIR /app
 RUN npm install -g serve
 COPY --from=build /app/dist ./dist
